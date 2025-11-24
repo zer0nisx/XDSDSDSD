@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matemáticas Financieras - Guía de Estudio</title>
+
+    <!-- MathJax para renderizar fórmulas matemáticas -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📊 Matemáticas Financieras</h1>
+        <p class="subtitle">Guía Completa de Estudio</p>
+      </header>
+
+      <nav class="table-of-contents">
+        <h2>Contenido</h2>
+        <ul>
+          <li><a href="#factores">1. Factores de Conversión</a></li>
+          <li><a href="#equivalencia">2. Equivalencia</a></li>
+          <li><a href="#amortizacion">3. Amortización de Préstamos</a></li>
+          <li><a href="#interes-nominal-efectivo">4. Interés Nominal vs Efectivo</a></li>
+          <li><a href="#interes-transacciones">5. Interés Efectivo de Transacciones</a></li>
+        </ul>
+      </nav>
+
+      <main>
+        <!-- Sección 1: Factores de Conversión -->
+        <section id="factores" class="topic-section">
+          <h2>1. Factores de Conversión</h2>
+
+          <div class="concept">
+            <h3>¿Qué son los factores de conversión?</h3>
+            <p>Los factores de conversión son fórmulas que permiten calcular el valor del dinero en el tiempo. Son fundamentales para convertir cantidades de dinero entre diferentes períodos.</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Capitalización Simple (FSC)</h4>
+            <p class="description">Convierte un Valor Presente (P) a un Valor Futuro (F)</p>
+            <div class="formula">$$F = P(1 + i)^n$$</div>
+            <div class="variables">
+              <p><strong>Donde:</strong></p>
+              <ul>
+                <li><strong>F</strong> = Valor Futuro</li>
+                <li><strong>P</strong> = Valor Presente</li>
+                <li><strong>i</strong> = Tasa de interés por período</li>
+                <li><strong>n</strong> = Número de períodos</li>
+              </ul>
+            </div>
+            <div class="example">
+              <strong>Ejemplo:</strong> Si inviertes $1,000 al 5% anual durante 3 años:<br>
+              $F = 1000(1 + 0.05)^3 = 1000(1.157625) = $1,157.63$
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Actualización (FA)</h4>
+            <p class="description">Convierte un Valor Futuro (F) a un Valor Presente (P)</p>
+            <div class="formula">$$P = F(1 + i)^{-n} = \frac{F}{(1 + i)^n}$$</div>
+            <div class="example">
+              <strong>Ejemplo:</strong> ¿Cuánto debo invertir hoy para tener $1,500 en 4 años al 6% anual?<br>
+              $P = \frac{1500}{(1 + 0.06)^4} = \frac{1500}{1.2625} = $1,188.36$
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Capitalización de Series (FCS)</h4>
+            <p class="description">Convierte una Anualidad (A) a un Valor Futuro (F)</p>
+            <div class="formula">$$F = A \cdot \frac{(1 + i)^n - 1}{i}$$</div>
+            <div class="variables">
+              <p><strong>A</strong> = Pago o depósito periódico uniforme</p>
+            </div>
+            <div class="example">
+              <strong>Ejemplo:</strong> Si ahorras $200 mensuales al 1% mensual durante 12 meses:<br>
+              $F = 200 \cdot \frac{(1.01)^{12} - 1}{0.01} = 200 \cdot 12.6825 = $2,536.50$
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Recuperación de Capital (FRC)</h4>
+            <p class="description">Convierte un Valor Presente (P) a una Anualidad (A)</p>
+            <div class="formula">$$A = P \cdot \frac{i(1 + i)^n}{(1 + i)^n - 1}$$</div>
+            <div class="example">
+              <strong>Ejemplo:</strong> Préstamo de $10,000 al 8% anual en 5 años:<br>
+              $A = 10000 \cdot \frac{0.08(1.08)^5}{(1.08)^5 - 1} = 10000 \cdot 0.2505 = $2,505$ por año
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Fondo de Amortización (FFA)</h4>
+            <p class="description">Convierte un Valor Futuro (F) a una Anualidad (A)</p>
+            <div class="formula">$$A = F \cdot \frac{i}{(1 + i)^n - 1}$$</div>
+            <div class="example">
+              <strong>Ejemplo:</strong> ¿Cuánto ahorrar mensualmente para tener $50,000 en 10 años al 0.5% mensual?<br>
+              $A = 50000 \cdot \frac{0.005}{(1.005)^{120} - 1} = 50000 \cdot 0.005504 = $275.20$ mensuales
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Factor de Actualización de Series (FAS)</h4>
+            <p class="description">Convierte una Anualidad (A) a un Valor Presente (P)</p>
+            <div class="formula">$$P = A \cdot \frac{(1 + i)^n - 1}{i(1 + i)^n}$$</div>
+            <div class="example">
+              <strong>Ejemplo:</strong> Valor presente de recibir $500 anuales durante 6 años al 7%:<br>
+              $P = 500 \cdot \frac{(1.07)^6 - 1}{0.07(1.07)^6} = 500 \cdot 4.7665 = $2,383.25$
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección 2: Equivalencia -->
+        <section id="equivalencia" class="topic-section">
+          <h2>2. Equivalencia</h2>
+
+          <div class="concept">
+            <h3>Concepto de Equivalencia</h3>
+            <p>Dos cantidades de dinero en diferentes momentos del tiempo son <strong>equivalentes</strong> si tienen el mismo valor cuando se descuentan o capitalizan a la misma tasa de interés y al mismo punto en el tiempo.</p>
+          </div>
+
+          <div class="info-card">
+            <h4>Principio Fundamental</h4>
+            <p>$1,000 hoy NO es equivalente a $1,000 en el futuro debido al valor del dinero en el tiempo.</p>
+            <p class="highlight">El dinero tiene valor temporal porque puede generar intereses.</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>Ecuación de Equivalencia</h4>
+            <p>Dos flujos de efectivo son equivalentes si:</p>
+            <div class="formula">$$VP_1 = VP_2$$</div>
+            <p>Es decir, si tienen el mismo Valor Presente cuando se descuentan a la misma tasa.</p>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo Práctico de Equivalencia</h4>
+            <p><strong>Situación:</strong> Tienes dos opciones de pago:</p>
+            <ul>
+              <li><strong>Opción A:</strong> $5,000 hoy</li>
+              <li><strong>Opción B:</strong> $6,000 en 2 años</li>
+            </ul>
+            <p><strong>Pregunta:</strong> ¿Cuál elegir si la tasa de interés es 8% anual?</p>
+
+            <div class="solution">
+              <p><strong>Solución:</strong></p>
+              <p>Traemos ambas al presente (momento 0):</p>
+              <p>Opción A: $VP_A = 5,000$ (ya está en presente)</p>
+              <p>Opción B: $VP_B = \frac{6000}{(1.08)^2} = \frac{6000}{1.1664} = 5,144.03$</p>
+              <p class="conclusion"><strong>Conclusión:</strong> La Opción B es mejor ($5,144.03 &gt; $5,000)</p>
+            </div>
+          </div>
+
+          <div class="key-points">
+            <h4>Puntos Clave sobre Equivalencia</h4>
+            <ul>
+              <li>La equivalencia depende de la tasa de interés utilizada</li>
+              <li>Dos flujos son equivalentes si tienen el mismo VP o VF</li>
+              <li>Se usa para comparar alternativas de inversión o financiamiento</li>
+              <li>Permite determinar tasas de rentabilidad internas</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sección 3: Amortización de Préstamos -->
+        <section id="amortizacion" class="topic-section">
+          <h2>3. Amortización de Préstamos</h2>
+
+          <div class="concept">
+            <h3>¿Qué es la Amortización?</h3>
+            <p>La amortización es el proceso de pagar un préstamo mediante pagos periódicos que cubren tanto el capital (principal) como los intereses.</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>Pago Periódico (Cuota Fija)</h4>
+            <div class="formula">$$A = P \cdot \frac{i(1 + i)^n}{(1 + i)^n - 1}$$</div>
+            <div class="variables">
+              <ul>
+                <li><strong>A</strong> = Pago periódico (cuota)</li>
+                <li><strong>P</strong> = Monto del préstamo</li>
+                <li><strong>i</strong> = Tasa de interés por período</li>
+                <li><strong>n</strong> = Número total de pagos</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Componentes de Cada Pago</h4>
+            <p><strong>Interés del período k:</strong></p>
+            <div class="formula">$$I_k = \text{Saldo}_{k-1} \times i$$</div>
+
+            <p><strong>Amortización del capital en período k:</strong></p>
+            <div class="formula">$$C_k = A - I_k$$</div>
+
+            <p><strong>Saldo después del pago k:</strong></p>
+            <div class="formula">$$\text{Saldo}_k = \text{Saldo}_{k-1} - C_k$$</div>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo Completo: Tabla de Amortización</h4>
+            <p><strong>Préstamo:</strong> $10,000 al 12% anual, 4 pagos anuales</p>
+
+            <div class="calculation">
+              <p><strong>Paso 1:</strong> Calcular la cuota anual</p>
+              <p>$$A = 10000 \cdot \frac{0.12(1.12)^4}{(1.12)^4 - 1} = 10000 \cdot 0.3292 = $3,292$$</p>
+            </div>
+
+            <div class="table-container">
+              <table class="amortization-table">
+                <thead>
+                  <tr>
+                    <th>Período</th>
+                    <th>Saldo Inicial</th>
+                    <th>Interés</th>
+                    <th>Amortización</th>
+                    <th>Pago Total</th>
+                    <th>Saldo Final</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0</td>
+                    <td>$10,000</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>$10,000</td>
+                  </tr>
+                  <tr>
+                    <td>1</td>
+                    <td>$10,000</td>
+                    <td>$1,200</td>
+                    <td>$2,092</td>
+                    <td>$3,292</td>
+                    <td>$7,908</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>$7,908</td>
+                    <td>$949</td>
+                    <td>$2,343</td>
+                    <td>$3,292</td>
+                    <td>$5,565</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>$5,565</td>
+                    <td>$668</td>
+                    <td>$2,624</td>
+                    <td>$3,292</td>
+                    <td>$2,941</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>$2,941</td>
+                    <td>$353</td>
+                    <td>$2,939</td>
+                    <td>$3,292</td>
+                    <td>$0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="observations">
+              <p><strong>Observaciones importantes:</strong></p>
+              <ul>
+                <li>Los intereses disminuyen con cada pago</li>
+                <li>La amortización de capital aumenta con cada pago</li>
+                <li>El pago total se mantiene constante</li>
+                <li>Al final, el saldo llega a cero</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Saldo Pendiente después de k pagos</h4>
+            <div class="formula">$$\text{Saldo}_k = A \cdot \frac{(1 + i)^{n-k} - 1}{i(1 + i)^{n-k}}$$</div>
+            <p>Esta fórmula permite calcular el saldo en cualquier momento sin hacer toda la tabla.</p>
+          </div>
+        </section>
+
+        <!-- Sección 4: Interés Nominal vs Efectivo -->
+        <section id="interes-nominal-efectivo" class="topic-section">
+          <h2>4. Interés Nominal vs Interés Efectivo</h2>
+
+          <div class="concept">
+            <h3>Interés Nominal (iₙ)</h3>
+            <p>Es la tasa de interés anual que <strong>NO</strong> considera la capitalización. Es simplemente una tasa de referencia.</p>
+            <p class="highlight">También llamado: Tasa Nominal Anual (TNA)</p>
+          </div>
+
+          <div class="concept">
+            <h3>Interés Efectivo (iₑ)</h3>
+            <p>Es la tasa de interés que <strong>SÍ</strong> considera el efecto de la capitalización. Refleja el costo o rendimiento real.</p>
+            <p class="highlight">También llamado: Tasa Efectiva Anual (TEA) o TIR</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>Relación entre Interés Nominal y Efectivo</h4>
+            <div class="formula">$$i_e = \left(1 + \frac{i_n}{m}\right)^m - 1$$</div>
+            <div class="variables">
+              <ul>
+                <li><strong>iₑ</strong> = Tasa de interés efectiva anual</li>
+                <li><strong>iₙ</strong> = Tasa de interés nominal anual</li>
+                <li><strong>m</strong> = Número de capitalizaciones por año</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h4>Frecuencias de Capitalización Comunes</h4>
+            <ul>
+              <li><strong>Anual:</strong> m = 1</li>
+              <li><strong>Semestral:</strong> m = 2</li>
+              <li><strong>Trimestral:</strong> m = 4</li>
+              <li><strong>Mensual:</strong> m = 12</li>
+              <li><strong>Diaria:</strong> m = 365</li>
+            </ul>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo 1: Capitalización Mensual</h4>
+            <p><strong>Situación:</strong> Un banco ofrece 18% nominal anual con capitalización mensual.</p>
+            <p><strong>Pregunta:</strong> ¿Cuál es la tasa efectiva anual?</p>
+
+            <div class="solution">
+              <p><strong>Solución:</strong></p>
+              <p>$$i_e = \left(1 + \frac{0.18}{12}\right)^{12} - 1$$</p>
+              <p>$$i_e = (1 + 0.015)^{12} - 1$$</p>
+              <p>$$i_e = 1.1956 - 1 = 0.1956 = 19.56\%$$</p>
+              <p class="conclusion"><strong>Conclusión:</strong> La tasa efectiva es 19.56%, mayor que el 18% nominal.</p>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo 2: Comparación de Opciones</h4>
+            <p><strong>Opción A:</strong> 20% nominal anual, capitalización semestral</p>
+            <p><strong>Opción B:</strong> 19.5% nominal anual, capitalización mensual</p>
+            <p><strong>¿Cuál conviene más para invertir?</strong></p>
+
+            <div class="solution">
+              <p><strong>Opción A:</strong></p>
+              <p>$$i_e = \left(1 + \frac{0.20}{2}\right)^{2} - 1 = (1.10)^2 - 1 = 0.21 = 21\%$$</p>
+
+              <p><strong>Opción B:</strong></p>
+              <p>$$i_e = \left(1 + \frac{0.195}{12}\right)^{12} - 1 = (1.01625)^{12} - 1 = 0.2134 = 21.34\%$$</p>
+
+              <p class="conclusion"><strong>Conclusión:</strong> La Opción B es mejor (21.34% &gt; 21%)</p>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Tasa Efectiva para Cualquier Período</h4>
+            <p>Para calcular la tasa efectiva de un período específico:</p>
+            <div class="formula">$$i_{efectiva} = \left(1 + \frac{i_n}{m}\right)^{m \cdot t} - 1$$</div>
+            <p>Donde <strong>t</strong> es el tiempo en años.</p>
+          </div>
+
+          <div class="key-points">
+            <h4>Reglas Importantes</h4>
+            <ul>
+              <li>Si m = 1, entonces iₑ = iₙ (no hay diferencia)</li>
+              <li>Si m &gt; 1, entonces iₑ &gt; iₙ (efectiva es mayor)</li>
+              <li>Cuanto mayor sea m, mayor será iₑ</li>
+              <li>Para comparar alternativas, SIEMPRE usar tasas efectivas</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Sección 5: Interés Efectivo de Transacciones -->
+        <section id="interes-transacciones" class="topic-section">
+          <h2>5. Interés Efectivo de un Conjunto de Transacciones</h2>
+
+          <div class="concept">
+            <h3>¿Qué es?</h3>
+            <p>Es la tasa de interés real que hace que el valor presente de todos los ingresos sea igual al valor presente de todos los egresos en un conjunto de transacciones.</p>
+            <p class="highlight">También conocida como Tasa Interna de Retorno (TIR)</p>
+          </div>
+
+          <div class="formula-card">
+            <h4>Ecuación Fundamental</h4>
+            <p>El interés efectivo (i) es la tasa que satisface:</p>
+            <div class="formula">$$\sum_{t=0}^{n} \frac{FC_t}{(1+i)^t} = 0$$</div>
+            <div class="variables">
+              <p><strong>Donde:</strong></p>
+              <ul>
+                <li><strong>FC<sub>t</sub></strong> = Flujo de caja en el período t (+ ingresos, - egresos)</li>
+                <li><strong>i</strong> = Tasa de interés efectiva (TIR)</li>
+                <li><strong>n</strong> = Número de períodos</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h4>Métodos de Solución</h4>
+            <ol>
+              <li><strong>Método Algebraico:</strong> Solo para casos simples (2-3 períodos)</li>
+              <li><strong>Método de Interpolación:</strong> Método manual aproximado</li>
+              <li><strong>Método Numérico:</strong> Newton-Raphson, bisección</li>
+              <li><strong>Calculadora Financiera:</strong> Función TIR/IRR</li>
+              <li><strong>Hoja de cálculo:</strong> Función TIR() o IRR()</li>
+            </ol>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo 1: Inversión Simple</h4>
+            <p><strong>Situación:</strong> Inviertes $1,000 hoy y recibes $1,200 en 1 año.</p>
+            <p><strong>Pregunta:</strong> ¿Cuál es la tasa de interés efectiva?</p>
+
+            <div class="solution">
+              <p><strong>Planteamiento:</strong></p>
+              <p>$$-1000 + \frac{1200}{(1+i)^1} = 0$$</p>
+              <p>$$\frac{1200}{(1+i)} = 1000$$</p>
+              <p>$$1+i = \frac{1200}{1000} = 1.2$$</p>
+              <p>$$i = 0.2 = 20\%$$</p>
+              <p class="conclusion"><strong>Respuesta:</strong> La tasa efectiva es 20% anual</p>
+            </div>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo 2: Múltiples Flujos</h4>
+            <p><strong>Situación:</strong> Un proyecto tiene estos flujos:</p>
+            <ul>
+              <li>Año 0: -$5,000 (inversión inicial)</li>
+              <li>Año 1: +$2,000</li>
+              <li>Año 2: +$2,500</li>
+              <li>Año 3: +$1,800</li>
+            </ul>
+            <p><strong>Pregunta:</strong> ¿Cuál es la TIR del proyecto?</p>
+
+            <div class="solution">
+              <p><strong>Ecuación:</strong></p>
+              <p>$$-5000 + \frac{2000}{(1+i)} + \frac{2500}{(1+i)^2} + \frac{1800}{(1+i)^3} = 0$$</p>
+              <p>Esta ecuación no tiene solución algebraica simple. Se resuelve por:</p>
+              <ul>
+                <li>Calculadora financiera</li>
+                <li>Excel: =TIR({-5000; 2000; 2500; 1800})</li>
+                <li>Método de tanteo o interpolación</li>
+              </ul>
+              <p class="conclusion"><strong>Respuesta:</strong> TIR ≈ 13.7%</p>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h4>Método de Interpolación Lineal</h4>
+            <p>Si conocemos VPN para dos tasas:</p>
+            <div class="formula">$$i_{TIR} \approx i_1 + \frac{VPN_1}{VPN_1 - VPN_2}(i_2 - i_1)$$</div>
+            <p>Donde VPN<sub>1</sub> &gt; 0 y VPN<sub>2</sub> &lt; 0</p>
+          </div>
+
+          <div class="example-box">
+            <h4>Ejemplo 3: Interpolación</h4>
+            <p>Para el proyecto anterior, probamos con dos tasas:</p>
+
+            <div class="calculation">
+              <p><strong>Con i = 12%:</strong></p>
+              <p>$$VPN = -5000 + \frac{2000}{1.12} + \frac{2500}{1.12^2} + \frac{1800}{1.12^3} = +284.89$$</p>
+
+              <p><strong>Con i = 15%:</strong></p>
+              <p>$$VPN = -5000 + \frac{2000}{1.15} + \frac{2500}{1.15^2} + \frac{1800}{1.15^3} = -155.67$$</p>
+
+              <p><strong>Interpolando:</strong></p>
+              <p>$$TIR \approx 12\% + \frac{284.89}{284.89-(-155.67)}(15\%-12\%)$$</p>
+              <p>$$TIR \approx 12\% + \frac{284.89}{440.56} \times 3\% = 12\% + 1.94\% = 13.94\%$$</p>
+            </div>
+          </div>
+
+          <div class="key-points">
+            <h4>Interpretación de la TIR</h4>
+            <ul>
+              <li><strong>TIR &gt; Tasa de descuento:</strong> El proyecto es rentable (aceptar)</li>
+              <li><strong>TIR &lt; Tasa de descuento:</strong> El proyecto no es rentable (rechazar)</li>
+              <li><strong>TIR = Tasa de descuento:</strong> El proyecto está en equilibrio</li>
+              <li>La TIR es útil para comparar proyectos de inversión</li>
+              <li>Representa la rentabilidad efectiva del proyecto</li>
+            </ul>
+          </div>
+
+          <div class="formula-card">
+            <h4>Valor Presente Neto (VPN)</h4>
+            <p>Relacionado con la TIR, el VPN se calcula con una tasa conocida:</p>
+            <div class="formula">$$VPN = \sum_{t=0}^{n} \frac{FC_t}{(1+k)^t}$$</div>
+            <p>Donde <strong>k</strong> es la tasa de descuento (costo de capital)</p>
+            <p><strong>Nota:</strong> Cuando VPN = 0, entonces i = TIR</p>
+          </div>
+        </section>
+
+        <!-- Sección de Fórmulas Resumen -->
+        <section class="topic-section formula-summary">
+          <h2>📝 Resumen de Fórmulas Clave</h2>
+
+          <div class="summary-grid">
+            <div class="summary-card">
+              <h4>Valor Futuro</h4>
+              <div class="formula">$$F = P(1+i)^n$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Valor Presente</h4>
+              <div class="formula">$$P = \frac{F}{(1+i)^n}$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Anualidad → Futuro</h4>
+              <div class="formula">$$F = A \cdot \frac{(1+i)^n-1}{i}$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Anualidad → Presente</h4>
+              <div class="formula">$$P = A \cdot \frac{(1+i)^n-1}{i(1+i)^n}$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Presente → Anualidad</h4>
+              <div class="formula">$$A = P \cdot \frac{i(1+i)^n}{(1+i)^n-1}$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Futuro → Anualidad</h4>
+              <div class="formula">$$A = F \cdot \frac{i}{(1+i)^n-1}$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>Tasa Efectiva</h4>
+              <div class="formula">$$i_e = \left(1+\frac{i_n}{m}\right)^m-1$$</div>
+            </div>
+
+            <div class="summary-card">
+              <h4>TIR / VPN</h4>
+              <div class="formula">$$\sum_{t=0}^{n}\frac{FC_t}{(1+i)^t}=0$$</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Consejos para el Examen -->
+        <section class="topic-section exam-tips">
+          <h2>💡 Consejos para el Examen</h2>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <h4>✓ Identifica el Tipo de Problema</h4>
+              <p>Lee cuidadosamente qué dato te dan y qué te piden. Determina si es P→F, F→P, A→P, P→A, etc.</p>
+            </div>
+
+            <div class="tip-card">
+              <h4>✓ Dibuja un Diagrama de Flujo</h4>
+              <p>Representa los flujos de caja en una línea de tiempo. Esto te ayuda a visualizar el problema.</p>
+            </div>
+
+            <div class="tip-card">
+              <h4>✓ Verifica las Unidades</h4>
+              <p>Asegúrate que la tasa de interés y los períodos estén en las mismas unidades (mensual/mensual, anual/anual).</p>
+            </div>
+
+            <div class="tip-card">
+              <h4>✓ Nominal vs Efectivo</h4>
+              <p>Si mencionan capitalización, primero calcula la tasa efectiva antes de usar las fórmulas.</p>
+            </div>
+
+            <div class="tip-card">
+              <h4>✓ Signos de los Flujos</h4>
+              <p>Egresos (pagos, inversiones) son negativos (-). Ingresos (cobros) son positivos (+).</p>
+            </div>
+
+            <div class="tip-card">
+              <h4>✓ Revisa tu Respuesta</h4>
+              <p>Pregúntate si el resultado tiene sentido. El valor futuro debe ser mayor al presente con tasas positivas.</p>
+            </div>
+          </div>
+
+          <div class="common-mistakes">
+            <h4>⚠️ Errores Comunes a Evitar</h4>
+            <ul>
+              <li>Confundir tasa nominal con efectiva</li>
+              <li>No convertir las tasas al mismo período</li>
+              <li>Olvidar que los pagos son al final del período (anualidad vencida)</li>
+              <li>Invertir el signo de los flujos de caja</li>
+              <li>Redondear demasiado pronto (mantén al menos 4 decimales)</li>
+              <li>Usar la fórmula incorrecta para el tipo de problema</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p>📚 Guía de estudio de Matemáticas Financieras</p>
+        <p class="small">Repasa cada sección y practica con diferentes ejemplos</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
